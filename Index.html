@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RO | Winter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #243b50, #07111d 75%);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.snow span {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: fall linear infinite;
+    opacity: .8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+    }
+}
+
+.main {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.logo {
+    font-size: 85px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-shadow: 0 0 25px #8bdcff;
+}
+
+.subtitle {
+    color: #a9d9f5;
+    letter-spacing: 5px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.add {
+    margin-top: 45px;
+    padding: 17px 55px;
+    border: 1px solid #b9e7ff;
+    border-radius: 12px;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px #4b9bc9;
+    transition: .3s;
+}
+
+.add:hover {
+    background: #b9e7ff;
+    color: #07111d;
+    transform: scale(1.07);
+}
+
+.discord {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    background: #5865F2;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 0 20px #5865F2;
+}
+
+.discord img {
+    width: 25px;
+}
+
+.footer {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    color: #8daabe;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="main">
+    <div class="logo">RO</div>
+    <div class="subtitle">WINTER COMMUNITY</div>
+
+    <a class="add"
+    href="https://discord.com/oauth2/authorize?client_id=1584131602026594367&permissions=8&integration_type=0&scope=bot%20applications.commands"
+    target="_blank">
+    ADD BOT
+    </a>
+</div>
+
+<a class="discord"
+href="https://discord.gg/rorevenge"
+target="_blank">
+
+<img src="https://cdn.simpleicons.org/discord/ffffff">
+DISCORD
+
+</a>
+
+<div class="footer">© RO COMMUNITY</div>
+
+<script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 90; i++) {
+    const flake = document.createElement("span");
+    flake.innerHTML = "❄";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+    flake.style.animationDelay = Math.random() * 10 + "s";
+    flake.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
